@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your capsule is paid for - The Great Unlock</title>
+<meta name="description" content="Write your letter and add your photo, audio or short clip. It stays sealed until January 1, 2028.">
+<meta property="og:title" content="Your capsule is paid for - The Great Unlock">
+<meta property="og:description" content="Write your letter and add your photo, audio or short clip. It stays sealed until January 1, 2028.">
+<meta property="og:image" content="https://fitplanpro.dpdns.org/greatunlock/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="sky"></div><div class="stars"></div>
+<div class="wrap">
+  <header>
+    <div class="mark">The Great Unlock <span>&middot;</span> Jan 1, 2028</div>
+    <h1>You're in.<br>Now write it <em>properly</em>.</h1>
+    <p class="lede">Your capsule is paid for. This is the writing page: your letter, plus one photo, audio clip or short video. It all stays sealed until January 1, 2028.</p>
+  </header>
+  <main>
+    <form class="card" id="paidForm" novalidate>
+      <div class="field">
+        <div class="row">
+          <label for="letter">Your letter</label>
+          <span class="counter"><span id="count">0</span></span>
+        </div>
+        <textarea id="letter" placeholder="Dear me in 2028, ..." required></textarea>
+        <p class="hint">No character limit here. Say the thing you would only say to yourself.</p>
+      </div>
+      <div class="field">
+        <div class="row">
+          <label for="file">Photo, audio or short clip</label>
+          <span class="lock-tag">one file</span>
+        </div>
+        <input id="file" type="file" accept="image/*,audio/*,video/*">
+        <p class="hint">Up to about 10 MB. A photo of today, a voice note, a few seconds of video.</p>
+      </div>
+      <div class="field">
+        <label for="email">The email you paid with</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <p class="hint">We match it to your payment, so use the same one.</p>
+      </div>
+      <div class="field">
+        <label for="name">Your name <span style="text-transform:none;letter-spacing:0;opacity:.7">(optional)</span></label>
+        <input id="name" type="text" autocomplete="given-name" placeholder="So the letter starts with your name">
+      </div>
+      <button type="submit" id="submitBtn">Seal my capsule</button>
+      <p class="error" id="err">Please write your letter and use the email you paid with.</p>
+      <p class="fine">One capsule, opened January 1, 2028.</p>
+    </form>
+    <div class="card" id="done" role="status" aria-live="polite">
+      <div class="seal">&#10022;</div>
+      <div class="sealed-title">Sealed.</div>
+      <p style="margin:0;color:#c9c4bb;font-size:16px">Your capsule is locked until <strong style="color:#f4efe6">January 1, 2028</strong>. That morning it lands in <span id="doneEmail" style="color:#e8c07d"></span>.</p>
+    </div>
+    <section>
+      <h2>What happens next</h2>
+      <p>Your letter and your file go into our archive today, sealed. On the night of December 31, 2027 the capsule is sent back to the email you paid with, so it is waiting for you when you wake up on January 1, 2028.</p>
+    </section>
+  </main>
+  <footer>
+    <p>The Great Unlock &middot; Letters open January 1, 2028</p>
+    <p>Your letter, file and email are stored only to send the capsule back to you. Nothing is shared or sold.</p>
+  </footer>
+</div>
+<style>
+  :root{
+    --ink:#f4efe6;
+    --muted:#a9a4b8;
+    --gold:#e8c07d;
+    --bg:#080b16;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(244,239,230,.14);
+    --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .sky{
+    position:fixed; inset:0; z-index:-1;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(232,192,125,.16), transparent 70%),
+      radial-gradient(700px 500px at 85% 20%, rgba(96,120,255,.10), transparent 70%),
+      radial-gradient(800px 600px at 10% 80%, rgba(150,90,200,.10), transparent 70%),
+      var(--bg);
+  }
+  .stars{position:fixed;inset:0;z-index:-1;opacity:.5;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 85% 65%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 12% 85%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,.35) 50%, transparent 51%);
+    background-size:600px 600px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 22px}
+  header{padding:44px 0 8px;text-align:center}
+  .mark{
+    font-family:var(--sans);font-size:12px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold);opacity:.95;
+  }
+  .mark span{opacity:.45;letter-spacing:.2em}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(34px,9vw,54px);
+    line-height:1.08;letter-spacing:-.015em;
+    margin:22px 0 18px;
+  }
+  h1 em{font-style:italic;color:var(--gold)}
+  .lede{
+    font-size:clamp(16px,4.2vw,18px);color:#d9d3c8;margin:0 auto;max-width:30em;
+  }
+  .countdown{
+    display:inline-flex;gap:8px;align-items:baseline;
+    margin-top:26px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+    font-size:13px;color:var(--muted);letter-spacing:.02em;
+  }
+  .countdown b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  main{padding:34px 0 10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:24px 20px;backdrop-filter:blur(6px);
+    box-shadow:0 30px 80px -40px rgba(0,0,0,.9);
+  }
+  label{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .field{margin-bottom:20px}
+  textarea,input[type=email],input[type=text]{
+    width:100%;background:rgba(0,0,0,.35);color:var(--ink);
+    border:1px solid var(--line);border-radius:12px;padding:14px 15px;
+    font-family:var(--serif);font-size:17px;line-height:1.55;
+    outline:none;transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input[type=email],input[type=text]{font-family:var(--sans);font-size:16px}
+  textarea{min-height:150px;resize:vertical}
+  .choices{display:grid;gap:10px;margin-bottom:10px}
+  .choice{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(232,192,125,.22);border-radius:14px;padding:13px 15px;cursor:pointer;background:rgba(255,255,255,.02);transition:border-color .2s,background .2s}
+  .choice:hover{border-color:rgba(232,192,125,.45)}
+  .choice input{appearance:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(232,192,125,.5);margin:2px 0 0;flex:0 0 auto;position:relative;cursor:pointer}
+  .choice input:checked{border-color:#e8c07d;background:#e8c07d}
+  .choice input:checked::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#0b1020}
+  .choice span{display:flex;flex-direction:column;gap:3px}
+  .choice b{font-family:'Iowan Old Style',Georgia,serif;font-size:17px;font-weight:500;color:#f4efe6;letter-spacing:0}
+  .choice small{font-size:13px;color:#9a93a8;letter-spacing:.2px;text-transform:none}
+  .choice input:checked ~ span b{color:#e8c07d}
+  .counter.atcap{color:#e8c07d}
+  textarea::placeholder{color:#6f6a80;font-style:italic}
+  textarea:focus,input:focus{border-color:rgba(232,192,125,.6);box-shadow:0 0 0 3px rgba(232,192,125,.12)}
+  .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .counter{font-size:12px;color:#7c778c;font-variant-numeric:tabular-nums}
+  button{
+    font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:.01em;
+    border:0;border-radius:12px;padding:16px 20px;width:100%;cursor:pointer;
+    background:linear-gradient(180deg,#f0cd8d,#dcae62);color:#20180a;
+    transition:transform .12s ease, filter .15s ease;
+  }
+  button:hover{filter:brightness(1.04)}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.6;cursor:progress}
+  .fine{font-size:12.5px;color:#8c879c;margin:14px 0 0;text-align:center;line-height:1.5}
+  .error{display:none;margin:12px 0 0;font-size:14px;color:#ff9d9d}
+  .error.show{display:block}
+  /* success */
+  #sealed{display:none}
+  #sealed.show{display:block}
+  .seal{font-size:40px;line-height:1;margin-bottom:6px}
+  .sealed-title{font-family:var(--serif);font-size:30px;margin:6px 0 10px}
+  .share{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+  .share h3{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 4px}
+  .share p{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .share-row{display:flex;flex-wrap:wrap;gap:10px}
+  .share-row a,.share-row button.ghost{
+    flex:1 1 auto;text-align:center;text-decoration:none;
+    font-size:14px;font-weight:600;padding:13px 16px;border-radius:11px;
+    border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.05);
+    width:auto;
+  }
+  .share-row a:hover,.share-row button.ghost:hover{background:rgba(255,255,255,.1)}
+  section{padding:38px 0 6px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6vw,30px);margin:0 0 14px;line-height:1.2}
+  section p{color:#c9c4bb;font-size:16px;margin:0 0 14px}
+  .why{list-style:none;padding:0;margin:8px 0 0}
+  .why li{border-top:1px solid var(--line);padding:16px 0}
+  .why li:last-child{border-bottom:1px solid var(--line)}
+  .why strong{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink);margin-bottom:4px}
+  .why span{font-size:15px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 54px;text-align:center}
+  footer p{font-size:12.5px;color:#7c778c;margin:0 0 6px}
+  footer a{color:#9a94a8}
+  .lock-tag{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#e8c07d;border:1px solid rgba(232,192,125,.45);border-radius:999px;padding:3px 9px}
+  .locked input[type=file]{opacity:.55}
+  textarea:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+  textarea:disabled::placeholder{color:#8a8497}
+  input[type=file]{font-size:12.5px;color:#c9c4bb;padding:10px 0}
+  input[type=file]::file-selector-button{background:rgba(232,192,125,.14);color:#e8c07d;border:1px solid rgba(232,192,125,.45);border-radius:8px;padding:8px 12px;margin-right:10px;font:inherit;font-size:12.5px;letter-spacing:.4px}
+  @media (min-width:640px){
+    header{padding-top:70px}
+    .card{padding:34px 32px}
+    textarea{min-height:220px}
+  }
+  #done{display:none}
+  #done.show{display:block}
+</style><script>
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwDYEnttHW-Jv4nzsezoUrPQYJiXMxC8Gw6FtQozEfgZLDM-zmA1Z1AKowFRC2U-XiFQ/exec';
+  var form=document.getElementById('paidForm'), done=document.getElementById('done');
+  var btn=document.getElementById('submitBtn'), err=document.getElementById('err');
+  var letter=document.getElementById('letter'), email=document.getElementById('email');
+  var nameEl=document.getElementById('name'), fileEl=document.getElementById('file');
+  var count=document.getElementById('count');
+  var capsule = new URLSearchParams(location.search).get('capsule') || 'Premium $5';
+  letter.addEventListener('input', function(){ count.textContent = letter.value.length; });
+  function b64(file, cb){
+    var r = new FileReader();
+    r.onload = function(){ cb(String(r.result).split(',')[1]); };
+    r.readAsDataURL(file);
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.classList.remove('show');
+    var m = letter.value.trim(), em = email.value.trim();
+    if (m.length < 5 || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) { err.classList.add('show'); return; }
+    btn.disabled = true; btn.textContent = 'Sealing...';
+    var payload = { capsule: capsule, letter: m, email: em, name: nameEl.value.trim() };
+    var send = function(){
+      var body = new URLSearchParams(); body.set('data', JSON.stringify(payload));
+      fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body: body.toString()})
+      .then(function(){
+        document.getElementById('doneEmail').textContent = em;
+        form.style.display='none'; done.classList.add('show');
+        done.scrollIntoView({behavior:'smooth', block:'center'});
+      }).catch(function(){
+        btn.disabled=false; btn.textContent='Seal my capsule';
+        err.textContent = "That didn't go through. Check your connection and try again.";
+        err.classList.add('show');
+      });
+    };
+    var f = fileEl.files && fileEl.files[0];
+    if (f && f.size > 10485760) { btn.disabled=false; btn.textContent='Seal my capsule'; err.textContent='That file is over 10 MB. Pick a smaller one.'; err.classList.add('show'); return; }
+    if (f) {
+      b64(f, function(data){ payload.fileName = f.name; payload.fileType = f.type || 'application/octet-stream'; payload.fileData = data; send(); });
+    } else { send(); }
+  });
+})();
+</script>
+</body>
+</html>

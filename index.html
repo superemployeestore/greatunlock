@@ -152,6 +152,12 @@
   footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 54px;text-align:center}
   footer p{font-size:12.5px;color:#7c778c;margin:0 0 6px}
   footer a{color:#9a94a8}
+  .lock-tag{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#e8c07d;border:1px solid rgba(232,192,125,.45);border-radius:999px;padding:3px 9px}
+  .locked input[type=file]{opacity:.55}
+  textarea:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+  textarea:disabled::placeholder{color:#8a8497}
+  input[type=file]{font-size:12.5px;color:#c9c4bb;padding:10px 0}
+  input[type=file]::file-selector-button{background:rgba(232,192,125,.14);color:#e8c07d;border:1px solid rgba(232,192,125,.45);border-radius:8px;padding:8px 12px;margin-right:10px;font:inherit;font-size:12.5px;letter-spacing:.4px}
   @media (min-width:640px){
     header{padding-top:70px}
     .card{padding:34px 32px}
@@ -179,7 +185,7 @@
           <label class="choice"><input type="radio" name="capsule" value="Premium $5"><span><b>Premium &middot; $5</b><small>Text plus a photo, audio or short clip</small></span></label>
           <label class="choice"><input type="radio" name="capsule" value="Group $7"><span><b>Group &middot; $7</b><small>One capsule for friends or family</small></span></label>
         </div>
-        <p class="hint">Free to write. If you pick Premium or Group, the payment button appears on the page right after you submit.</p>
+        <p class="hint" id="capsHint">Free: write it now and send it. Premium and Group: you pay first, then the writing page opens with your photo, audio or video.</p>
       </div>
 
       <div class="field">
@@ -189,6 +195,15 @@
         </div>
         <textarea id="message" name="message" maxlength="100" placeholder="Dear me in 2028, ..." required></textarea>
         <p class="hint" id="msgHint">Free capsules are short: 100 characters, one or two sentences. Pick Premium or Group for a longer letter.</p>
+      </div>
+
+      <div class="field locked" id="uploadField" hidden>
+        <div class="row">
+          <label for="attachment">Photo, audio or short clip</label>
+          <span class="lock-tag">unlock after payment</span>
+        </div>
+        <input id="attachment" name="attachment" type="file" accept="image/*,audio/*,video/*" disabled>
+        <p class="hint">Premium and Group capsules hold one file with your letter. You pick it on the writing page, right after payment.</p>
       </div>
 
       <div class="field">
@@ -235,7 +250,7 @@
 
     <section>
       <h2>What this is not</h2>
-      <p>It's not a reminder app, a journal, or a subscription. There's nothing to install, nothing to pay, no account to keep. You write once, and the letter comes back once.</p>
+      <p>It's not a reminder app, a journal, or a subscription. There's nothing to install and no account to keep. The free capsule costs nothing; Premium and Group are one payment each, and the letter comes back once.</p>
     </section>
   </main>
 
@@ -271,17 +286,31 @@
     for (var i=0;i<radios.length;i++){ if (radios[i].checked) return radios[i].value; }
     return 'Free';
   }
+  var WHOP = {
+    'Premium $5': 'https://whop.com/the-super-employee-store/the-great-unlock-premium-capsule/',
+    'Group $7': 'https://whop.com/the-super-employee-store/the-great-unlock-group-capsule/'
+  };
+  var uploadField = document.getElementById('uploadField');
+  var attachment = document.getElementById('attachment');
+
   function applyCaps(){
-    var free = currentCapsule() === 'Free';
+    var chosen = currentCapsule();
+    var free = chosen === 'Free';
     var limit = free ? 100 : 2000;
     msg.setAttribute('maxlength', String(limit));
     if (msg.value.length > limit) msg.value = msg.value.slice(0, limit);
     cap.textContent = String(limit);
     count.textContent = msg.value.length;
     capEl.classList.toggle('atcap', msg.value.length >= limit);
+    capEl.style.visibility = free ? 'visible' : 'hidden';
+    msg.disabled = !free;
+    msg.placeholder = free ? 'Dear me in 2028, ...' : 'Your letter unlocks after payment';
+    uploadField.hidden = free;
+    attachment.disabled = free;
+    btn.textContent = free ? 'Seal my letter' : (chosen === 'Premium $5' ? 'Pay $5 to unlock' : 'Pay $7 to unlock');
     msgHint.textContent = free
       ? 'Free capsules are short: 100 characters, one or two sentences. Pick Premium or Group for a longer letter.'
-      : 'Premium and Group capsules have no character limit. The payment button appears right after you submit.';
+      : 'Writing opens right after payment: your letter plus one photo, audio or short clip.';
   }
   for (var r=0;r<radios.length;r++){ radios[r].addEventListener('change', applyCaps); }
   msg.addEventListener('input', function(){
@@ -304,6 +333,8 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    var chosen = currentCapsule();
+    if (WHOP[chosen]) { window.location.href = WHOP[chosen]; return; }
     err.classList.remove('show');
     var m = msg.value.trim();
     var em = email.value.trim();
