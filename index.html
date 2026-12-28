@@ -247,7 +247,7 @@
 
 <script>
 (function(){
-  var ENDPOINT = 'https://formsubmit.co/ajax/mohamed.ashraf.makaty22@gmail.com';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzGIZhv2qDW0JG2rLY0PnR9hh4fspcpMZ8iuM8phgt5oZDM7PBlFXCX-D4m8ETTwcfqiw/exec';
 
   var form = document.getElementById('letterForm');
   var sealed = document.getElementById('sealed');
@@ -318,17 +318,18 @@
       capsule: currentCapsule(),
       letter: m,
       email: em,
-      name: name.value.trim(),
-      _subject: 'New capsule - The Great Unlock',
-      _template: 'table'
+      name: name.value.trim()
     };
+
+    var body = new URLSearchParams();
+    body.set('data', JSON.stringify(payload));
 
     fetch(ENDPOINT, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify(payload)
-    }).then(function(r){ return r.json(); }).then(function(res){
-      if (res && String(res.success) === 'false') { throw new Error(res.message || 'failed'); }
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body.toString()
+    }).then(function(){
       document.getElementById('sealedEmail').textContent = em;
       document.getElementById('sealedCapsule').textContent = currentCapsule() + ' capsule';
       form.style.display = 'none';
